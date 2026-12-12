@@ -37,6 +37,8 @@ import {
 	reset,
 	formatUnderline,
 	formatStrikethrough,
+	row,
+	stack,
 } from '@wordpress/icons';
 import { useEntityProp } from '@wordpress/core-data';
 
@@ -72,7 +74,31 @@ export default function Edit({ attributes, setAttributes, isSelected, clientId, 
 		allowedBlocks,
 		templateLock,
 		fillHeight,
+		layout,
 	} = attributes;
+	// Row/Stack buttons: switch to flex with that orientation; clicking the
+	// active one again turns flex off (back to the default flow layout).
+	// Alignments the new orientation does not offer are dropped, like the
+	// core sidebar control does.
+	const isFlex = 'flex' === layout?.type;
+	const setOrientation = ( orientation ) => {
+		const current = isFlex ? layout.orientation || 'horizontal' : null;
+		if ( current === orientation ) {
+			setAttributes( { layout: undefined } );
+			return;
+		}
+		let { verticalAlignment, justifyContent } = isFlex ? layout : {};
+		if ( 'horizontal' === orientation ) {
+			if ( 'space-between' === verticalAlignment ) verticalAlignment = 'center';
+			if ( 'stretch' === justifyContent ) justifyContent = 'left';
+		} else {
+			if ( 'stretch' === verticalAlignment ) verticalAlignment = 'top';
+			if ( 'space-between' === justifyContent ) justifyContent = 'left';
+		}
+		setAttributes( {
+			layout: { ...( isFlex ? layout : {} ), type: 'flex', orientation, verticalAlignment, justifyContent },
+		} );
+	};
 	const [ queryLoopUrl ] = useEntityProp( 'postType', postType, 'link', postId );
 	const { hasInnerBlocks } = useSelect(
 		( select ) => {
@@ -262,6 +288,20 @@ export default function Edit({ attributes, setAttributes, isSelected, clientId, 
 					onToggleOpenInNewTab={ onToggleOpenInNewTab }
 					anchorRef={ ref }
 				/>
+				<BlockControls group="block">
+					<ToolbarButton
+						icon={ row }
+						label={ __( 'Horizontal', 'hyperlink-group-block' ) }
+						isPressed={ isFlex && 'vertical' !== layout.orientation }
+						onClick={ () => setOrientation( 'horizontal' ) }
+					/>
+					<ToolbarButton
+						icon={ stack }
+						label={ __( 'Vertical', 'hyperlink-group-block' ) }
+						isPressed={ isFlex && 'vertical' === layout.orientation }
+						onClick={ () => setOrientation( 'vertical' ) }
+					/>
+				</BlockControls>
 				<InspectorControls>
 					<PanelBody title={ __( 'Link settings' ) }>
 						<ToggleControl
