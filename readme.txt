@@ -23,9 +23,10 @@ Select the blocks, click the block icon in the toolbar and choose Hyperlink Grou
 = Features =
 * Wrap blocks with a link
 * Use the link from the Query Loop Block
-* Transform blocks or a Group Block into a Hyperlink Group Block and back
+* Fill height, e.g. for cards of equal height in columns
 * Set rel, title, aria-label and target (open in a new tab or a named tab)
-* Native block supports: colors, link and link hover color, typography, spacing
+* Transform blocks or a Group Block into a Hyperlink Group Block and back
+* Block supports: colors, link and hover, typography, spacing, layout types
 * Hover background color and hover text decoration (block option)
 * Inner links stay clickable (stretched link)
 
@@ -95,6 +96,11 @@ Both make the block use the available space instead of its content size, but in 
 5. Transform blocks or a Group Block into a Hyperlink Group Block and back.
 
 == Changelog ==
+
+= 2.2.0 - Unreleased =
+* "Fill height" option, e.g. for cards of equal height in columns
+* Switch the layout type (Flow, Flex, Constrained, Grid)
+* Horizontal and Vertical buttons in the toolbar
 
 = 2.1.1 - Nov 4th 2026 =
 * Block options
