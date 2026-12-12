@@ -137,6 +137,27 @@ function create_hyperlink_group_block_init() {
 add_action( 'init', __NAMESPACE__ . '\create_hyperlink_group_block_init' );
 
 /**
+ * Layout support finds the element that wraps the inner blocks by looking
+ * for the saved class attribute (innerContent[0]) in the rendered HTML.
+ * render_block_core() builds its classes in a different order (and the
+ * saved markup can be outdated), so that lookup fails and no layout classes
+ * (is-layout-flex, wp-container-…) are added on the front end.
+ * The wrapper is always the first tag here, so drop that hint: layout
+ * support then uses the first tag. The render callback ignores $content.
+ */
+function use_first_tag_for_layout( $parsed_block ) {
+	if (
+		isset( $parsed_block['blockName'], $parsed_block['innerContent'][0] ) &&
+		'tiptip/hyperlink-group-block' === $parsed_block['blockName'] &&
+		is_string( $parsed_block['innerContent'][0] )
+	) {
+		$parsed_block['innerContent'][0] = '';
+	}
+	return $parsed_block;
+}
+add_filter( 'render_block_data', __NAMESPACE__ . '\use_first_tag_for_layout' );
+
+/**
  * Adds link colors to the rendered block.
  */
 function render_link_colors( $block_content = '', $block = [] ) {

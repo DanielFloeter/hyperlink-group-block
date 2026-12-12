@@ -63,7 +63,8 @@
 			}
 		},
 		"layout": {
-			"allowSizingOnChildren": true
+			"allowSizingOnChildren": true,
+			"allowSwitching": true
 		},
 		"background": {
 			"backgroundImage": true,
