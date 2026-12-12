@@ -15,6 +15,19 @@
 .wp-block-tiptip-hyperlink-group-block {
 	cursor: pointer;
 
+	// "Fill height": the block fills its parent, e.g. a stretched column.
+	&.has-fill-height {
+		align-self: stretch; // parent is a flex container
+		height: 100%;        // parent is a column
+	}
+
+	// In a Stack: take the remaining height, shared with the siblings.
+	.is-layout-flex.is-vertical > &.has-fill-height {
+		height: auto;
+		flex-grow: 1;
+		align-self: auto;
+	}
+
 	&.has-hgb-link-color {
 		color: var(--hgb-link-color);
 	}

@@ -4,11 +4,13 @@ import { InnerBlocks, useBlockProps } from '@wordpress/block-editor';
 // block validation and as fallback, and mirrors the PHP output: the block
 // wrapper is the `<a>` itself, so all block supports land on it.
 export default function save( { attributes } ) {
-	const { linkTarget, rel, title, url } = attributes;
+	const { linkTarget, rel, title, url, fillHeight } = attributes;
 
 	return (
 		<a
-			{ ...useBlockProps.save() }
+			{ ...useBlockProps.save( {
+				className: fillHeight ? 'has-fill-height' : undefined,
+			} ) }
 			href={ url }
 			title={ title }
 			target={ linkTarget }

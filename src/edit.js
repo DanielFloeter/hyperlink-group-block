@@ -12,6 +12,9 @@ import {
 	__experimentalToolsPanelItem as ToolsPanelItem,
 	__experimentalToggleGroupControl as ToggleGroupControl,
 	__experimentalToggleGroupControlOptionIcon as ToggleGroupControlOptionIcon,
+	SVG,
+	Path,
+	Rect,
 } from '@wordpress/components';
 import { 
 	InnerBlocks,
@@ -48,6 +51,14 @@ export const LinkControl         = __experimentalLinkControl || stableLinkContro
 
 const NEW_TAB_REL = 'noreferrer noopener';
 
+// "Fill height" icon: square frame with a vertical double arrow.
+const fillHeightIcon = (
+	<SVG xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style={ { fill: 'none' } } stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+		<Rect x="4.75" y="4.75" width="14.5" height="14.5" rx="1.5" />
+		<Path d="M12 7.75V16.25M10 9.75L12 7.75L14 9.75M10 14.25L12 16.25L14 14.25" />
+	</SVG>
+);
+
 export default function Edit({ attributes, setAttributes, isSelected, clientId, context: { postType, postId, queryId } }) {
 	const {
 		linkTarget,
@@ -60,6 +71,7 @@ export default function Edit({ attributes, setAttributes, isSelected, clientId, 
 		// Added by the `allowedBlocks` block support (Advanced panel).
 		allowedBlocks,
 		templateLock,
+		fillHeight,
 	} = attributes;
 	const [ queryLoopUrl ] = useEntityProp( 'postType', postType, 'link', postId );
 	const { hasInnerBlocks } = useSelect(
@@ -77,7 +89,9 @@ export default function Edit({ attributes, setAttributes, isSelected, clientId, 
 	const linkColorProps = getLinkColorProps( style );
 	const blockProps = useBlockProps( {
 		ref,
-		className: clsx( linkColorProps.className ),
+		className: clsx( linkColorProps.className, {
+			'has-fill-height': fillHeight,
+		} ),
 		style: linkColorProps.style,
 	} );
 	const colorGradientSettings = useMultipleOriginColorsAndGradients();
@@ -194,7 +208,16 @@ export default function Edit({ attributes, setAttributes, isSelected, clientId, 
 		);
 		return (
 			<>
-				<BlockControls group="block">
+				{ /* Own group: separated from the core layout controls, before the link. */ }
+				<BlockControls group="other">
+					<ToolbarButton
+						icon={ fillHeightIcon }
+						label={ __( 'Fill height', 'hyperlink-group-block' ) }
+						isPressed={ fillHeight }
+						onClick={ () => setAttributes( { fillHeight: ! fillHeight } ) }
+					/>
+				</BlockControls>
+				<BlockControls group="other">
 					{ ! urlIsSet && (
 						<ToolbarButton
 							name="link"

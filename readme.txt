@@ -78,6 +78,14 @@ Use the "Tab name" field. In the block sidebar open Advanced and enter a name, e
 
 `_blank` opens a new tab on every click, like "Open in new tab". With any other tab name the "Link rel" field is cleared.
 
+= What is the difference between "Fill height" and the WordPress option "Fill"? =
+
+Both make the block use the available space instead of its content size, but in different places.
+
+"Fill height" stretches the block to the full height of its parent. Use it for cards of equal height side by side, e.g. inside a column of a Columns block or in a Query Loop grid.
+
+"Fill" lets the block take the remaining space along the parent's direction: in a Row it gets wider, in a Stack taller. Several blocks set to "Fill" share the remaining space equally.
+
 == Screenshots ==
 
 1. Hyperlink Group Block in the editor with the native style settings: typography, background hover color, background image and layout.
