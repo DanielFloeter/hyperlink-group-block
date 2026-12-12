@@ -7,9 +7,14 @@
  * Hover rules need !important to beat the inline `color`/`background`
  * set by the native color support.
  */
-// Zero specificity so layout support (flex/grid) can override `display`.
+// Zero specificity so layout support (flex/grid) can override `display`,
+// and theme link styles and block settings can override the defaults below.
 :where(.wp-block-tiptip-hyperlink-group-block) {
 	display: block;
+	// The wrapper is an `<a>`: don't style the whole card like a text link
+	// (browser default), same as core/button.
+	text-decoration: none;
+	color: inherit;
 }
 
 .wp-block-tiptip-hyperlink-group-block {
