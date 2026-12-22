@@ -47,6 +47,7 @@ import {
 	setHoverBackground,
 	setHoverTextDecoration,
 } from './link-colors';
+import { useHoverStyleButtons } from './style-buttons';
 
 export const useInnerBlocksProps = __experimentalUseInnerBlocksProps || stableUseInnerBlocksProps; // WP +5.9
 export const LinkControl         = __experimentalLinkControl || stableLinkControl; // WP +5.9
@@ -61,7 +62,7 @@ const fillHeightIcon = (
 	</SVG>
 );
 
-export default function Edit({ attributes, setAttributes, isSelected, clientId, context: { postType, postId, queryId } }) {
+export default function Edit({ name, attributes, setAttributes, isSelected, clientId, context: { postType, postId, queryId } }) {
 	const {
 		linkTarget,
 		ariaLabel,
@@ -75,7 +76,9 @@ export default function Edit({ attributes, setAttributes, isSelected, clientId, 
 		templateLock,
 		fillHeight,
 		layout,
+		className,
 	} = attributes;
+	useHoverStyleButtons( isSelected, name, className, setAttributes );
 	// Row/Stack buttons: switch to flex with that orientation; clicking the
 	// active one again turns flex off (back to the default flow layout).
 	// Alignments the new orientation does not offer are dropped, like the

@@ -28,6 +28,7 @@ Select the blocks, click the block icon in the toolbar and choose Hyperlink Grou
 * Transform blocks or a Group Block into a Hyperlink Group Block and back
 * Block supports: colors, link and hover, typography, spacing, layout types
 * Hover background color and hover text decoration (block option)
+* Hover effects: 8 card effects and 5 heading underlines, one of each can be combined (Styles panel)
 * Inner links stay clickable (stretched link)
 
 = Tip Top Press =
@@ -101,6 +102,7 @@ Both make the block use the available space instead of its content size, but in 
 * "Fill height" option, e.g. for cards of equal height in columns
 * Switch the layout type (Flow, Flex, Constrained, Grid)
 * Horizontal and Vertical buttons in the toolbar
+* Hover effects as block styles: 8 card effects and 5 heading underlines
 
 = 2.1.1 - Nov 4th 2026 =
 * Block options

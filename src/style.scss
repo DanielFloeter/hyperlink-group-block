@@ -43,16 +43,22 @@
 		color: var(--hgb-link-hover-color) !important;
 	}
 
-	&.has-hgb-hover-background:hover,
-	&.has-hgb-hover-background:focus-visible,
-	&.has-hgb-hover-background:has(> .hgb-stretched-link:focus-visible) {
-		background: var(--hgb-hover-background) !important;
+	// Not with the hover effects that animate the background themselves.
+	&.has-hgb-hover-background:not(.is-style-hgb-hover-push, .is-style-hgb-hover-skew, .is-style-hgb-hover-diagonal, .is-style-hgb-hover-circle) {
+		&:hover,
+		&:focus-visible,
+		&:has(> .hgb-stretched-link:focus-visible) {
+			background: var(--hgb-hover-background) !important;
+		}
 	}
 
-	&.has-hgb-hover-text-decoration:hover,
-	&.has-hgb-hover-text-decoration:focus-visible,
-	&.has-hgb-hover-text-decoration:has(> .hgb-stretched-link:focus-visible) {
-		text-decoration: var(--hgb-hover-text-decoration) !important;
+	// With a heading underline effect only for the text, see below.
+	&.has-hgb-hover-text-decoration:not([class*="is-style-hgb-line-"]) {
+		&:hover,
+		&:focus-visible,
+		&:has(> .hgb-stretched-link:focus-visible) {
+			text-decoration: var(--hgb-hover-text-decoration) !important;
+		}
 	}
 }
 
@@ -94,5 +100,648 @@
 	summary {
 		position: relative;
 		z-index: 2;
+	}
+}
+
+/*! Hover effects based on ButtonHoverStyles, LineHoverStyles and CreativeLinkEffects by Codrops, MIT, see licenses/codrops.txt */
+/**
+ * Hover effects: block styles in two groups that can be combined, one card
+ * effect (is-style-hgb-hover-*) and one heading underline (is-style-hgb-line-*).
+ * See hover-styles.js.
+ *
+ * Colors: "Background hover" and the link hover color of the block. Without
+ * them the defaults below are used.
+ */
+$hgb-effect-color: #c2371f;
+$hgb-effect-text: #fff;
+$hgb-ease: cubic-bezier(0.7, 0, 0.2, 1);
+$hgb-headings: ":is(.wp-block-heading, .wp-block-post-title)";
+
+// Hover (not on touch devices, where it would stick after a tap) and keyboard
+// focus of the block, also via the stretched link. `:is()` keeps the rule valid
+// in browsers without `:has()`.
+@mixin hgb-active {
+	@media (hover: hover) {
+		&:hover {
+			@content;
+		}
+	}
+
+	&:is(:focus-visible, :has(> .hgb-stretched-link:focus-visible)) {
+		@content;
+	}
+}
+
+@mixin hgb-motion {
+	@media (prefers-reduced-motion: no-preference) {
+		@content;
+	}
+}
+
+// Zero specificity so the position support (sticky) wins.
+:where(.wp-block-tiptip-hyperlink-group-block[class*="is-style-hgb-hover-"]) {
+	position: relative;
+}
+
+.wp-block-tiptip-hyperlink-group-block {
+	&[class*="is-style-hgb-hover-"] {
+		isolation: isolate;
+
+		@include hgb-motion {
+			transition: transform 0.3s, box-shadow 0.3s, color 0.3s;
+		}
+	}
+
+	// Lift. A shadow set in the block settings (inline) stays.
+	&.is-style-hgb-hover-lift {
+		@include hgb-active {
+			box-shadow: 0 16px 30px rgba(0, 0, 0, 0.35);
+
+			@include hgb-motion {
+				transform: translateY(-8px);
+
+				// Keeps the pointer inside when the bottom edge moves away.
+				&::before {
+					content: "";
+					position: absolute;
+					inset: 0 0 -12px;
+					z-index: -1;
+				}
+			}
+		}
+	}
+
+	// Color layer behind the content.
+	&:is(.is-style-hgb-hover-push, .is-style-hgb-hover-skew, .is-style-hgb-hover-diagonal, .is-style-hgb-hover-circle) {
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			border-radius: inherit;
+			background: var(--hgb-hover-background, #{$hgb-effect-color});
+			pointer-events: none;
+
+			@include hgb-motion {
+				transition: clip-path 0.4s $hgb-ease;
+			}
+		}
+
+		// The default text color belongs to the default background. With an own
+		// "Background hover" the text only changes if a color is set for it.
+		&:not(.has-hgb-hover-background, .has-hgb-link-hover-color) {
+			@include hgb-active {
+				color: $hgb-effect-text !important;
+
+				a:not(.wp-element-button) {
+					color: inherit;
+				}
+			}
+		}
+	}
+
+	// Push out (CreativeLinkEffects 10)
+	&.is-style-hgb-hover-push {
+		&::before {
+			clip-path: inset(0 100% 0 0);
+		}
+
+		@include hgb-active {
+			overflow: clip;
+
+			&::before {
+				clip-path: inset(0);
+			}
+
+			@include hgb-motion {
+				// Change the color while the content is outside.
+				transition: color 0s 0.22s;
+
+				> :not(.hgb-stretched-link) {
+					animation: hgb-push 0.45s;
+				}
+			}
+		}
+	}
+
+	// Skewed wipe (ButtonHoverStyles 3)
+	&.is-style-hgb-hover-skew {
+		&::before {
+			clip-path: polygon(0 0, -30% 0, 0 100%, 0 100%);
+		}
+
+		@include hgb-active {
+			&::before {
+				clip-path: polygon(0 0, 100% 0, 130% 100%, 0 100%);
+			}
+		}
+	}
+
+	// Diagonal wipe (ButtonHoverStyles 13)
+	&.is-style-hgb-hover-diagonal {
+		&::before {
+			clip-path: polygon(100% 0, 100% 100%, 0 100%, 100% 100%);
+		}
+
+		@include hgb-active {
+			&::before {
+				clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 0);
+			}
+		}
+	}
+
+	// Circle fill (ButtonHoverStyles 19)
+	&.is-style-hgb-hover-circle {
+		&::before {
+			clip-path: circle(0 at 50% 50%);
+		}
+
+		@include hgb-active {
+			&::before {
+				clip-path: circle(72% at 50% 50%);
+			}
+
+			@include hgb-motion {
+				transform: scale(1.03);
+			}
+		}
+	}
+
+	// Text fill (CreativeLinkEffects 11). Links inside the text are positioned
+	// (see "Nested links") and need their own fill.
+	&.is-style-hgb-hover-textfill {
+		--hgb-fill: var(--hgb-link-hover-color, #{$hgb-effect-color});
+
+		@media (forced-colors: none) {
+			:is(h1, h2, h3, h4, h5, h6, p):not(.has-background),
+			:is(h1, h2, h3, h4, h5, h6, p):not(.has-background) a {
+				background: linear-gradient(90deg, var(--hgb-fill) 50%, currentColor 50%) 100% 0 / 200% 100%;
+				-webkit-background-clip: text;
+				background-clip: text;
+				-webkit-text-fill-color: transparent;
+
+				@include hgb-motion {
+					transition: background-position 0.5s;
+				}
+			}
+
+			// Highlighted text has its own background.
+			:is(mark, code, kbd) {
+				-webkit-text-fill-color: currentColor;
+			}
+		}
+
+		@include hgb-active {
+			--hgb-line-color: var(--hgb-fill);
+
+			:is(h1, h2, h3, h4, h5, h6, p):not(.has-background),
+			:is(h1, h2, h3, h4, h5, h6, p):not(.has-background) a {
+				background-position: 0 0;
+			}
+
+			@include hgb-motion {
+				// The link hover color would hide the fill: wait until it is done.
+				transition: color 0s 0.5s;
+			}
+		}
+	}
+
+	// Roll up (CreativeLinkEffects 5)
+	&.is-style-hgb-hover-roll {
+		@include hgb-active {
+			@include hgb-motion {
+				> :not(.hgb-stretched-link) {
+					animation: hgb-roll 0.5s;
+				}
+			}
+		}
+	}
+
+	// Frame shift (CreativeLinkEffects 8)
+	&.is-style-hgb-hover-frame {
+		&::before,
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border: 4px solid currentColor;
+			border-radius: inherit;
+			pointer-events: none;
+
+			@include hgb-motion {
+				transition: transform 0.3s, opacity 0.3s;
+			}
+		}
+
+		&::after {
+			border-color: var(--hgb-link-hover-color, #{$hgb-effect-color});
+			opacity: 0;
+
+			@include hgb-motion {
+				transform: translate(9px, -10px);
+			}
+		}
+
+		@include hgb-active {
+			&::before {
+				opacity: 0;
+
+				@include hgb-motion {
+					transform: translate(-8px, 8px);
+				}
+			}
+
+			&::after {
+				opacity: 1;
+				transform: none;
+			}
+		}
+	}
+
+	// Heading underline (LineHoverStyles)
+	&[class*="is-style-hgb-line-"] {
+		#{$hgb-headings} {
+			position: relative;
+			// As wide as the text, so the line is, too.
+			width: fit-content;
+			padding-bottom: 0.2em;
+
+			&::before {
+				content: "";
+				position: absolute;
+				left: 0;
+				bottom: 0;
+				width: 100%;
+				height: 3px;
+				background: var(--hgb-line-color, currentColor);
+				pointer-events: none;
+			}
+
+			// Linked post title: only one line.
+			a {
+				text-decoration: none;
+			}
+		}
+
+		// The narrower box has to stay where the text was.
+		.has-text-align-center#{$hgb-headings} {
+			margin-inline: auto;
+		}
+
+		&:where(:not([dir="rtl"] *)) .has-text-align-right#{$hgb-headings},
+		&:where([dir="rtl"] *) .has-text-align-left#{$hgb-headings} {
+			margin-inline: auto 0;
+		}
+
+		// "Decoration (Hover)" without the headings: avoids two lines.
+		&.has-hgb-hover-text-decoration {
+			@include hgb-active {
+				:is(p, li) {
+					text-decoration: var(--hgb-hover-text-decoration);
+				}
+			}
+		}
+	}
+
+	// Constrained layout centers its children with `margin: auto !important`, so
+	// a narrower heading would move to the middle.
+	&[class*="is-style-hgb-line-"].is-layout-constrained > #{$hgb-headings},
+	&[class*="is-style-hgb-line-"] .is-layout-constrained > #{$hgb-headings} {
+		--hgb-line-box: var(--wp--style--global--content-size, 100%);
+
+		&.alignwide {
+			--hgb-line-box: var(--wp--style--global--wide-size, 100%);
+		}
+
+		&.alignfull {
+			--hgb-line-box: 100%;
+		}
+
+		&:not(.has-text-align-center, .has-text-align-right, .is-content-justification-left > *, .is-content-justification-right > *) {
+			margin-inline: max(0px, (100% - var(--hgb-line-box)) / 2) auto !important;
+		}
+
+		&.has-text-align-right:not(.is-content-justification-left > *, .is-content-justification-right > *) {
+			margin-inline: auto max(0px, (100% - var(--hgb-line-box)) / 2) !important;
+		}
+	}
+
+	// Squeeze (LineHoverStyles 15). Moved with `top`: a transform would create a
+	// stacking context and put links in the heading below the stretched link.
+	&.is-style-hgb-line-squeeze {
+		#{$hgb-headings} {
+			top: -4px;
+
+			&::before {
+				bottom: -4px;
+				height: 7px;
+				border-radius: 20px;
+			}
+
+			@include hgb-motion {
+				transition: top 0.2s cubic-bezier(0.2, 0.57, 0.67, 1.53), background-position 0.5s;
+
+				&::before {
+					transition: transform 0.2s cubic-bezier(0.2, 0.57, 0.67, 1.53);
+				}
+			}
+		}
+
+		@include hgb-active {
+			#{$hgb-headings} {
+				top: 0;
+
+				&::before {
+					transform: translateY(-4px) scale(1.08, 0.25);
+				}
+			}
+		}
+	}
+
+	// Cover up (LineHoverStyles 11)
+	&.is-style-hgb-line-cover {
+		#{$hgb-headings} {
+			padding-top: 0.2em;
+
+			&::before {
+				height: 100%;
+				opacity: 0;
+			}
+
+			&::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				bottom: 0;
+				width: 100%;
+				height: 3px;
+				background: var(--hgb-line-color, currentColor);
+				pointer-events: none;
+
+				@include hgb-motion {
+					transition: opacity 0.3s;
+				}
+			}
+		}
+
+		@include hgb-active {
+			#{$hgb-headings} {
+				&::before {
+					opacity: 1;
+					transform: scaleY(0.07);
+					transform-origin: 50% 0;
+
+					@include hgb-motion {
+						animation: hgb-cover 0.4s;
+					}
+				}
+
+				&::after {
+					opacity: 0;
+				}
+			}
+		}
+	}
+
+	// Glitch (LineHoverStyles 10)
+	&.is-style-hgb-line-glitch {
+		#{$hgb-headings}::before {
+			opacity: 0;
+		}
+
+		@include hgb-active {
+			#{$hgb-headings}::before {
+				opacity: 1;
+
+				@include hgb-motion {
+					animation: hgb-glitch-line 0.4s steps(2, start);
+				}
+			}
+		}
+
+		// These effects animate the heading already.
+		&:not(.is-style-hgb-hover-push, .is-style-hgb-hover-roll) {
+			@include hgb-active {
+				@include hgb-motion {
+					#{$hgb-headings} {
+						animation: hgb-glitch-text 0.4s linear;
+					}
+				}
+			}
+		}
+	}
+
+	// Double line (LineHoverStyles 7)
+	&.is-style-hgb-line-double {
+		#{$hgb-headings} {
+			padding-bottom: 0.35em;
+
+			&::before,
+			&::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				bottom: 5px;
+				width: 100%;
+				height: 2px;
+				background: var(--hgb-line-color, currentColor);
+				opacity: 0;
+				pointer-events: none;
+
+				@include hgb-motion {
+					transform: translateY(3px);
+					transition: transform 0.3s cubic-bezier(0.2, 1, 0.8, 1), opacity 0.3s cubic-bezier(0.2, 1, 0.8, 1);
+				}
+			}
+
+			&::before {
+				transition-delay: 0.1s;
+			}
+
+			&::after {
+				bottom: 0;
+				left: 15%;
+				width: 70%;
+			}
+		}
+
+		@include hgb-active {
+			#{$hgb-headings} {
+				&::before,
+				&::after {
+					opacity: 1;
+					transform: none;
+				}
+
+				&::before {
+					transition-delay: 0s;
+				}
+
+				&::after {
+					transition-delay: 0.1s;
+				}
+			}
+		}
+	}
+
+	// Wave (LineHoverStyles 12)
+	&.is-style-hgb-line-wave {
+		#{$hgb-headings} {
+			padding-bottom: 0.3em;
+
+			&::before {
+				$wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M0 10.5H100C122 10.5 128 2 150 2S178 10.5 200 10.5H300' fill='none' stroke='%23000' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+				height: 12px;
+				-webkit-mask: $wave 0 0 / 300% 100% no-repeat;
+				mask: $wave 0 0 / 300% 100% no-repeat;
+
+				@include hgb-motion {
+					transition: -webkit-mask-position 0.7s cubic-bezier(0, 0.25, 0.5, 1), mask-position 0.7s cubic-bezier(0, 0.25, 0.5, 1);
+				}
+			}
+		}
+
+		@include hgb-active {
+			#{$hgb-headings}::before {
+				-webkit-mask-position: 100% 0;
+				mask-position: 100% 0;
+			}
+		}
+	}
+}
+
+@keyframes hgb-push {
+	0% {
+		transform: none;
+		animation-timing-function: ease-in;
+	}
+
+	// Content narrower than the block doesn't reach the edge: fade it out.
+	40% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0;
+		transform: translateX(115%);
+	}
+
+	50.01% {
+		opacity: 0;
+		transform: translateX(-25%);
+		animation-timing-function: ease-out;
+	}
+
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes hgb-roll {
+	0% {
+		clip-path: inset(0);
+		transform: none;
+		animation-timing-function: ease-in;
+	}
+
+	50% {
+		clip-path: inset(100% 0 0 0);
+		transform: translateY(-100%);
+	}
+
+	50.01% {
+		clip-path: inset(0 0 100% 0);
+		transform: translateY(100%);
+		animation-timing-function: ease-out;
+	}
+
+	100% {
+		clip-path: inset(0);
+		transform: none;
+	}
+}
+
+@keyframes hgb-cover {
+	0% {
+		transform: scaleY(0.07);
+		transform-origin: 50% 100%;
+	}
+
+	50% {
+		transform: none;
+		transform-origin: 50% 100%;
+	}
+
+	50.01% {
+		transform: none;
+		transform-origin: 50% 0;
+	}
+
+	100% {
+		transform: scaleY(0.07);
+		transform-origin: 50% 0;
+	}
+}
+
+@keyframes hgb-glitch-text {
+	0% {
+		clip-path: inset(20% 0 79% 0);
+		transform: translateX(-10px) scale(-1);
+	}
+
+	20% {
+		clip-path: inset(44% 0 50% 0);
+	}
+
+	35% {
+		clip-path: inset(20% 0 50% 0);
+	}
+
+	55% {
+		clip-path: inset(70% 0 20% 0);
+	}
+
+	70% {
+		clip-path: inset(50% 0 40% 0);
+	}
+
+	90% {
+		transform: translateX(-10px) scale(-1);
+	}
+
+	100% {
+		clip-path: inset(0);
+		transform: none;
+	}
+}
+
+@keyframes hgb-glitch-line {
+	0% {
+		transform: none;
+	}
+
+	15% {
+		transform: translateX(10px);
+	}
+
+	30% {
+		transform: translateY(-25px) scale(0.1, 1.4);
+	}
+
+	50% {
+		transform: translate(-30px, -14px) scale(0.5, 0.4);
+	}
+
+	65% {
+		transform: translate(10px, -5px);
+	}
+
+	80% {
+		transform: translateY(-20px) scale(0.5, 0.5);
+	}
+
+	100% {
+		transform: none;
 	}
 }

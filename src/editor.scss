@@ -1,0 +1,70 @@
+/**
+ * Editor only.
+ */
+
+// Frames around the two groups of hover styles in the core Styles panel.
+// Attributes, grid areas and frame rows are set in style-buttons.js.
+.block-editor-block-inspector .block-editor-block-styles__variants[data-hgb-groups] {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+
+	// WordPress 7.2+ wraps every two buttons in a row.
+	.block-editor-block-styles__row {
+		display: contents;
+	}
+
+	&::before,
+	&::after {
+		content: "";
+		grid-column: 1 / -1;
+		border: 1px solid #949494;
+		border-radius: 2px;
+		pointer-events: none;
+	}
+
+	&::before {
+		grid-row: var(--hgb-frame-0);
+	}
+
+	&::after {
+		grid-row: var(--hgb-frame-1);
+	}
+
+	button.block-editor-block-styles__item.block-editor-block-styles__item {
+		width: auto;
+		height: auto;
+		min-height: 40px;
+		padding-inline: 4px;
+	}
+
+	// The frame stands in for the borders of its buttons.
+	button.block-editor-block-styles__item.block-editor-block-styles__item[data-hgb-framed] {
+		z-index: 1;
+		min-height: 34px;
+		margin: 3px;
+		border-color: transparent;
+
+		&:not(:focus) {
+			box-shadow: none;
+		}
+	}
+}
+
+// The editor draws the selection with the `::after` of the block, which
+// "Frame shift" uses for its second frame.
+.block-editor-block-list__block.wp-block-tiptip-hyperlink-group-block.is-style-hgb-hover-frame {
+	&:focus::after,
+	&.is-highlighted::after {
+		border-color: transparent;
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
+	&.is-multi-selected::after {
+		border-color: transparent;
+		opacity: 0.4;
+		transform: none;
+	}
+}

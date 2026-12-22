@@ -8,6 +8,7 @@ import './style.scss';
 import Edit from './edit';
 import save from './save';
 import deprecated from './deprecated';
+import { HOVER_STYLES } from './hover-styles';
 
 import metadata from './../block.json';
 const { name } = metadata;
@@ -40,6 +41,7 @@ registerBlockType( name, {
 		__( 'group', 'hyperlink-group-block' ),
 		__( 'section', 'hyperlink-group-block' ),
 	],
+	styles: HOVER_STYLES,
 	example: {
 		attributes: {
 			style: {
