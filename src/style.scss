@@ -82,6 +82,9 @@
 		z-index: 1;
 		max-width: none !important;
 		margin: 0 !important;
+		// Core adds the hover background of the block to all links in it. On this
+		// one it would cover the content.
+		background: none !important;
 
 		&:focus-visible {
 			outline: 2px solid currentColor;
