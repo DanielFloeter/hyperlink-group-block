@@ -3,7 +3,7 @@ Contributors:      kometschuh
 Donate link:       https://www.paypal.com/donate/?hosted_button_id=RSR28JGA4M7JC
 Tags:              clickable, hyperlink, link, card, anchor
 Requires at least: 6.6
-Tested up to:      7.1
+Tested up to:      7.2
 Stable tag:        2.2.0
 Requires PHP:      7.2
 License:           GPL-2.0-or-later
