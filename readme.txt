@@ -92,6 +92,7 @@ Both make the block use the available space instead of its content size, but in 
 4. Block settings: link to the current post inside a Query Loop, and advanced settings for HTML anchor, CSS classes, tab name (target), rel, aria-label and title.
 5. Transform blocks or a Group Block into a Hyperlink Group Block and back.
 6. Hover effects in the Styles panel: choose one card effect and one heading underline, e.g. Lift and Wave.
+7. Hover effects on the front end: Circle fill combined with Wave, and a card with an inner link that stays clickable.
 
 == Changelog ==
 
