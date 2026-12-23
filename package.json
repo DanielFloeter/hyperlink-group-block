@@ -1,6 +1,6 @@
 {
 	"name": "hyperlink-group",
-	"version": "2.1.1",
+	"version": "2.2.0",
 	"description": "Combine blocks into a group wrapped with a hyperlink.",
 	"author": "kometschuh",
 	"license": "GPL-2.0-or-later",

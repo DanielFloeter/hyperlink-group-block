@@ -4,7 +4,7 @@ Donate link:       https://www.paypal.com/donate/?hosted_button_id=RSR28JGA4M7JC
 Tags:              clickable, hyperlink, link, card, anchor
 Requires at least: 6.6
 Tested up to:      7.1
-Stable tag:        2.1.1
+Stable tag:        2.2.0
 Requires PHP:      7.2
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -58,10 +58,6 @@ WPML > Settings > Translation Editor > Classic Translation Editor
 or
 Your site in admin / gutenberg mode > right sidebar / Page > language > Translations > WordPress Editor
 
-Other option but there is a bug, it doesn't work for us?
-[wpml.org/faq](https://wpml.org/faq/) / FAQ > How-To > "How can I translate links and HTML attributes in the Advanced Translation Editor?"
-Search content: "http" [YouTube](https://wpml.org/announcements/2020/02/translating-links-with-advanced-translation-editor/)
-
 = Can I use links within the Hyperlink Group Block? =
 
 Yes. Inner links stay clickable, the group is then rendered as `<div>` with a stretched link covering the whole block.
@@ -70,9 +66,9 @@ Yes. Inner links stay clickable, the group is then rendered as `<div>` with a st
 
 Yes. In the block sidebar open Styles > Typography, click the options menu (⋮) and enable "Decoration (Hover)". Choose Underline.
 
-= Can I set the link color and link hover color? =
+= Where can I find the styles? =
 
-Yes. The block uses the native WordPress block supports. In the block sidebar open Styles > Color > Link to set the link color and the hover color. There you can also set text, background, heading and "Background hover" colors.
+Select the Hyperlink Group and open the Styles tab in the block settings. You can choose one style per group there, e.g. Lift and Wave.
 
 = How do I open several links in the same tab? =
 
@@ -98,11 +94,11 @@ Both make the block use the available space instead of its content size, but in 
 
 == Changelog ==
 
-= 2.2.0 - Unreleased =
+= 2.2.0 - Dec 23rd 2026 =
+* Hover effects as block styles: Card and heading underlines
 * "Fill height" option, e.g. for cards of equal height in columns
 * Switch the layout type (Flow, Flex, Constrained, Grid)
 * Horizontal and Vertical buttons in the toolbar
-* Hover effects as block styles: 8 card effects and 5 heading underlines
 
 = 2.1.1 - Nov 4th 2026 =
 * Block options
