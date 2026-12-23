@@ -25,11 +25,11 @@ Select the blocks, click the block icon in the toolbar and choose Hyperlink Grou
 * Use the link from the Query Loop Block
 * Fill height, e.g. for cards of equal height in columns
 * Set rel, title, aria-label and target (open in a new tab or a named tab)
-* Transform blocks or a Group Block into a Hyperlink Group Block and back
+* Inner links stay clickable (stretched link)
+* Hover effects as block styles: Card and heading underlines can be combined
 * Block supports: colors, link and hover, typography, spacing, layout types
 * Hover background color and hover text decoration (block option)
-* Hover effects: 8 card effects and 5 heading underlines, one of each can be combined (Styles panel)
-* Inner links stay clickable (stretched link)
+* Transform blocks or a Group Block into a Hyperlink Group Block and back
 
 = Tip Top Press =
 We're [Tip Top Press](https://tiptoppress.com/) and create Gutenberg blocks for WordPress. Read news and background stories on our [blog](https://tiptoppress.com/blog/).
@@ -91,6 +91,7 @@ Both make the block use the available space instead of its content size, but in 
 3. Rendered HTML of two examples. A: a heading and a paragraph, the whole block is one link with target, rel, title and aria-label. B: a paragraph with an inner link, the block becomes a div with a stretched link, so the inner link stays clickable.
 4. Block settings: link to the current post inside a Query Loop, and advanced settings for HTML anchor, CSS classes, tab name (target), rel, aria-label and title.
 5. Transform blocks or a Group Block into a Hyperlink Group Block and back.
+6. Hover effects in the Styles panel: choose one card effect and one heading underline, e.g. Lift and Wave.
 
 == Changelog ==
 
