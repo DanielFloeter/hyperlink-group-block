@@ -1,5 +1,7 @@
 import { parse, serialize, registerBlockType } from '@wordpress/blocks';
 import { RawHTML } from '@wordpress/element';
+// Registers the block supports hooks, like in the editor.
+import '@wordpress/block-editor';
 
 jest.mock( '../style.scss', () => ( {} ) );
 jest.mock( '../edit', () => () => null );
