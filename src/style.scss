@@ -22,6 +22,7 @@
 
 	// "Fill height": the block fills its parent, e.g. a stretched column.
 	&.has-fill-height {
+		box-sizing: border-box; // the height includes the padding
 		align-self: stretch; // parent is a flex container
 		height: 100%;        // parent is a column
 	}
@@ -64,8 +65,8 @@
 
 /**
  * Nested links (front end only): the wrapper is a `<div>`, its first child
- * an empty `<a class="hgb-stretched-link">` whose `::after` covers the whole
- * block. Inner links and controls are lifted above it.
+ * an empty `<a class="hgb-stretched-link">` that covers the whole block. Inner
+ * links and controls are lifted above it.
  */
 // Zero specificity so the position support (sticky) wins.
 :where(.wp-block-tiptip-hyperlink-group-block.has-nested-links) {
@@ -73,22 +74,25 @@
 }
 
 .wp-block-tiptip-hyperlink-group-block.has-nested-links {
+	// Out of the flow: otherwise it would be a flex/grid item with its own gap.
+	// !important: the layout styles limit the width and margin of all children.
 	> .hgb-stretched-link {
-		&::after {
-			content: "";
-			position: absolute;
-			inset: 0;
-			z-index: 1;
-		}
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		max-width: none !important;
+		margin: 0 !important;
 
 		&:focus-visible {
-			outline: none;
-
-			&::after {
-				outline: 2px solid currentColor;
-				outline-offset: -2px;
-			}
+			outline: 2px solid currentColor;
+			outline-offset: -2px;
 		}
+	}
+
+	// Block gap: the layout styles only remove the top margin of the first child,
+	// but that is the stretched link.
+	&.has-hgb-block-gap > .hgb-stretched-link + * {
+		margin-block-start: 0;
 	}
 
 	a:not(.hgb-stretched-link),

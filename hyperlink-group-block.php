@@ -64,13 +64,16 @@ function render_block_core( $attributes, $content, $block ) {
 
 /**
  * Renders the block as `<div>` with an empty "stretched link" as first child.
- * The link covers the whole block via CSS (`::after`), inner links are lifted
+ * The link covers the whole block via CSS, inner links are lifted
  * above it and stay clickable. See style.scss (`.has-nested-links`).
  */
 function render_stretched_link( $attributes, $href, $link_target, $rel, $title, $align_class_name, $inner_blocks_html ) {
-	$wrapper_attributes = get_block_wrapper_attributes(
-		array( 'class' => trim( $align_class_name . ' has-nested-links' ) )
-	);
+	$class_name = trim( $align_class_name . ' has-nested-links' );
+	// Same check as in core: only then the layout styles set the child margins.
+	if ( null !== wp_get_global_settings( array( 'spacing', 'blockGap' ) ) ) {
+		$class_name .= ' has-hgb-block-gap';
+	}
+	$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => $class_name ) );
 
 	$link = '';
 	if ( '' !== $href ) {
