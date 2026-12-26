@@ -32,7 +32,7 @@ Select the blocks, click the block icon in the toolbar and choose Hyperlink Grou
 * Transform blocks or a Group Block into a Hyperlink Group Block and back
 
 = Tip Top Press =
-We're [Tip Top Press](https://tiptoppress.com/) and create Gutenberg blocks for WordPress. Read news and background stories on our [blog](https://tiptoppress.com/blog/).
+We're [Tip Top Press](https://tiptoppress.com/) and create Gutenberg blocks for WordPress. Read news and background stories on our [blog](https://tiptoppress.com/category/hyperlink-group-block/).
 
 = Contribute =
 While using this plugin if you find any bug or any conflict, please submit an issue at [Github](https://github.com/DanielFloeter/hyperlink-group-block) (If possible with a pull request).
